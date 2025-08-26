@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Successful</title>
+  <style>
+    body { text-align:center; font-family: Arial; padding:50px; }
+    .spinner { 
+      border: 6px solid #f3f3f3; 
+      border-top: 6px solid #4CAF50; 
+      border-radius: 50%; 
+      width: 50px; 
+      height: 50px; 
+      animation: spin 1s linear infinite; 
+      margin: 20px auto;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h2>Payment Successful!</h2>
+  <p>Please wait, redirecting to map in <span id="countdown">5</span> seconds...</p>
+  <div class="spinner"></div>
+
+  <script>
+    // Back button disable
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+      history.go(1);
+      alert("Payment is being processed. Please wait!");
+    };
+
+    // Countdown and redirect
+    var seconds = 5;
+    var countdown = document.getElementById("countdown");
+
+    var interval = setInterval(function() {
+      seconds--;
+      countdown.innerText = seconds;
+      if(seconds <= 0){
+        clearInterval(interval);
+        window.location.href = "https://www.google.com/maps/d/edit?mid=1-T_W4L96vn6KZL-WVc8oY-m_qJHDrwQ&usp=sharing"; // Replace with your actual map link
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
